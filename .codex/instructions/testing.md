@@ -11,6 +11,13 @@
 - **Test discovery:** When adding or moving tests, verify that the exact local and CI commands discover them. Inspect filename filters, include/exclude patterns, and runner configuration; a passing local default command is insufficient.
 - **Regression durability:** Temporary verification scripts provide execution evidence but do not replace committed regression tests for fixed defects. Before completion, ensure meaningful regression coverage is tracked and included in normal local and CI workflows, or explicitly explain why it cannot be.
 
+### Black-box acceptance and application lifecycle
+
+- Black-box integration tests are mandatory for externally observable behavioral acceptance criteria. Unit tests cannot replace this coverage.
+- Start the application exactly once per black-box suite run and keep that instance running across all scenarios and test files in the run. Do not start or restart it per test, scenario, file, or configuration variant. Separate red, green, and regression runs each have their own single application start.
+- Controlled test dependencies, including databases, queues, and external-service mocks, may be cleaned or reset before the suite or individual scenarios when needed for isolation. Coordinate cleanup with in-flight work and retain the same running application instance.
+- Technical criteria may use black-box tests only when they respect this lifecycle. If black-box verification would require additional application starts or restarts within the run, use meaningful unit tests where possible. Record criterion-specific reasons when neither test layer is applicable and retain the other evidence required to establish the technical outcome. Criteria that change externally observable behavior still require black-box coverage.
+
 ### Test selection: own behavior only
 
 - Before writing any unit or black-box integration test, search existing tests for the same behavior and case, then read the relevant setup, inputs, assertions, and parameterized cases. Compare what they actually verify, not just test names or line-coverage reports. Check both suites where relevant and permitted; if test visibility is restricted by an approved workflow, obtain a coverage/gap summary from the primary agent without bypassing that restriction.

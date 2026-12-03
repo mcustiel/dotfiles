@@ -6,7 +6,7 @@ description: Execute an explicitly approved repository spec through independent 
 
 # Run a spec-driven TDD cycle
 
-The primary agent orchestrates. The approved spec is authoritative about intended outcomes. Black-box integration tests are the executable source of truth for externally observable behavioral acceptance criteria; unit tests support verification of internal rules and failure cases. Tests can be wrong: resolve disagreements against the approved spec rather than allowing unit tests or implementation details to redefine the external contract. Execute small coherent slices. Keep specs in repository files and progress/evidence in chat. This explicit-only workflow retains its separate cycle-level delegation approval even when ordinary delegation skills are active.
+The primary agent orchestrates. The approved spec is authoritative about intended outcomes. Black-box integration tests are mandatory and are the executable source of truth for externally observable behavioral acceptance criteria; unit tests support verification of internal rules and failure cases. Tests can be wrong: resolve disagreements against the approved spec rather than allowing unit tests or implementation details to redefine the external contract. Execute small coherent slices. Keep specs in repository files and progress/evidence in chat. This explicit-only workflow retains its separate cycle-level delegation approval even when ordinary delegation skills are active.
 
 ## Branch and PR structure
 
@@ -24,7 +24,7 @@ If a role is unavailable or delegation is declined, report the limitation, stop 
 
 ## Behavioral slice gates
 
-Run these sequentially; a handoff is not proof of execution.
+Run these sequentially; a handoff is not proof of execution. Follow the black-box lifecycle in `~/.config/opencode/instructions/testing.md`: start the application exactly once per suite run, sharing it across scenarios and files. Controlled dependencies may be cleaned before the suite or scenarios without restarting the application. Red, green, and regression are separate runs, each with its own single application start.
 
 1. **Integration red:** assign black-box acceptance tests, fixtures, and controlled provider stubs to integration-test-writer on the separate acceptance branch forked from the parent. Prepare its own PR when authorized; establish red against the unchanged parent application, not a partially implemented production branch. It must not start the app, integration suite, or infrastructure. Once assets are ready and statically checked, the primary agent confirms run readiness and executes the tests. Record the assertion, expected/observed result, criterion, command, and tested state demonstrating the required missing behavior.
 2. **Independent acceptance-test review:** test-reviewer reviews integration coverage and red evidence against the approved criteria before production starts. Include any unit tests already available, but unit-test readiness or red evidence is not a prerequisite. Supply the explicit comparison base and stable reviewed state, including relevant staged and new/untracked tests, fixtures/configuration, and spec. There is no default review diff. Resolve actionable findings through the test owners, rerun affected red checks, and obtain focused re-review as needed.
@@ -50,6 +50,7 @@ Keep the production writer blind to integration-test source during its first imp
 
 Follow the approved criterion-to-evidence mapping. Use a test author suited to the assets; do not invoke integration-test-writer solely to execute an existing suite. The primary agent executes integration and shared-infrastructure checks. For non-integration verification assets outside unit authorship, propose a bounded suitable author assignment with explicit ownership and approval.
 
+- Use black-box tests for technical criteria only when they preserve the single-start lifecycle above. If black-box verification would require additional application starts or restarts within a run, use meaningful unit tests where possible and record that lifecycle constraint in the applicability decision. Behavioral criteria in mixed slices still require black-box coverage.
 - Demonstrate an unmet technical check before implementation where meaningful.
 - For behavior-preserving changes, retain a passing regression baseline and establish the target technical outcome through the approved check, review, or reproducible experiment.
 - Mark integration/unit stages not applicable only with criterion-specific reasons recorded before implementation. Missing credentials, infrastructure, or available agents are blockers, not applicability exemptions.

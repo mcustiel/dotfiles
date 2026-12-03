@@ -36,6 +36,20 @@ Follow the inspect, match, or ask requirements in `instructions/engineering.md` 
 - Leave all vertical-slice component PRs open and targeting the assembly parent branch for colleague review and the user's manual merge. Use a disposable local assembly for combined verification; do not merge component branches or enable auto-merge, including during PR feedback follow-up.
 - When the user asks the agent to create a pull request, the agent must invoke the `github-pr-feedback-checker` skill on the created pull request after creation.
 
+## Project abbreviations
+
+Recognize these names case-insensitively:
+
+| Abbreviation | Repository |
+| ------------ | ---------- |
+| RLS | `return-label-service` |
+| FUS | `file-uploader-service` |
+| DRS | `documents-read-service` |
+| DIS | `documents-integration-service` |
+| CSA | `composition-service-account` |
+| CST | `composition-service-transactions` |
+| PCS | `product-complaints-service` |
+
 ## OpenCode runtime
 
 - This configuration is installed at `~/.config/opencode`; expand `~` to the user's home directory when a tool needs an absolute path.

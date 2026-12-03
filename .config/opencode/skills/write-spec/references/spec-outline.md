@@ -33,7 +33,7 @@ Describe relevant public inputs/results/errors and preserved invariants. Record 
 | Slice | Criterion | Test/check and entry point | Expected outcome | Gate / applicability |
 |---|---|---|---|---|
 
-Populate with concrete test/check intentions and known commands where available. Execution-time discovery may resolve exact filenames without changing agreed outcomes. Every criterion needs evidence. Map externally observable behavioral criteria to black-box integration tests. Technical stage omissions need a specific reason; behavioral stages follow integration red → independent acceptance-test review → implementation with supporting unit tests → integration green → regression checks and review. Unit red is not a prerequisite; applicable unit tests must pass before completion.
+Populate with concrete test/check intentions and known commands where available. Execution-time discovery may resolve exact filenames without changing agreed outcomes. Every criterion needs evidence. Map every externally observable behavioral criterion to mandatory black-box integration tests. Record a single application start per black-box suite run, shared across scenarios and files, and any needed dependency cleanup before the suite or scenarios, following `~/.config/opencode/instructions/testing.md`. Technical criteria may use black-box coverage only within that lifecycle; otherwise use meaningful unit tests where possible. Technical stage omissions need a specific reason; behavioral stages follow integration red → independent acceptance-test review → implementation with supporting unit tests → integration green → regression checks and review. Unit red is not a prerequisite; applicable unit tests must pass before completion.
 
 ## Branches and review plan
 
