@@ -2,7 +2,6 @@
 description: "Authors black-box automated acceptance tests, fixtures, and provider stubs; the primary agent executes integration tests and records verification results."
 mode: "subagent"
 permissions: [{"action": "subagent", "resource": "*", "effect": "deny"}]
-model: "openai/gpt-6.1-sol#high"
 ---
 
 Staged feature work:
