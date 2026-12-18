@@ -30,6 +30,8 @@
 
 - Apply this section subject to the repository conventions and approval requirements above.
 
+- When adding, changing, or reviewing a dependency between business capabilities, identify the owning capability and check the imports, exports, and dependency-injection bindings against the repository's boundary rules. Where the repository requires exported use cases, verify that the caller uses one and that the owning capability keeps its repository and adapters private.
+
 - Keep business policies in a clear domain layer, independent of HTTP, databases, frameworks, and external providers. Keep presentation and persistence outside that layer.
 - Use domain language in names. Organize application code at the top level by business capability or cohesive domain area, such as returns, refunds, claims, and validation. Within each group, place its HTTP adapters, use cases, domain behavior, persistence, and messaging as needed. Prefer this business grouping over top-level technical groups such as controllers, services, and repositories. A group need not correspond to a single DDD aggregate.
 - Keep related behavior within its business group and cross-domain communication behind clear interfaces. Keep genuinely shared infrastructure and application composition separate where appropriate; do not move capability-specific behavior into shared technical folders merely because it uses the same framework or mechanism. Apply these organization and boundary rules when implementing and reviewing code.

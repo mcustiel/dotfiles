@@ -74,6 +74,7 @@ Apply to externally triggered HTTP endpoints and message flows:
 - Never log bearer tokens, raw JWTs, authorization headers, file contents, full metadata payloads, or unnecessary personal data.
 - Use the existing logger and redaction configuration. Update redaction rules when introducing secret-bearing fields.
 - Verify relevant logging paths honor redaction, including debug and failure paths.
+- When changing error logging, identify the diagnostic fields operators need from the current log contract and the requested change. Compare emitted records before and after the change with representative direct and wrapped errors where the affected path handles both. Assert that the records preserve the intended diagnostic distinctions and omit forbidden values. Use synthetic values to check for leaks in message text, metadata, stack traces, and nested causes where those are emitted.
 - Prefer safe decision labels, such as `token_expired` or `tenant_mismatch`, with only identifiers necessary for investigation.
 - Keep infrastructure internals, secrets, and unnecessary personal data out of client-facing errors. Preserve original causes and safe diagnostic context internally.
 - Do not expose credentials or sensitive payloads through test output, fixtures, command output, or verification reports.

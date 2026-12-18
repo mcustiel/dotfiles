@@ -12,6 +12,7 @@ Apply this guidance to engineering work and follow explicit task instructions an
 | Security reviewer | `security.md`, `delegation.md`; `engineering.md` and `testing.md` as relevant |
 | Reliability reviewer | `engineering.md`, `delegation.md`, and supplied security criteria |
 | Test reviewer | `testing.md`, `delegation.md`, and supplied security criteria |
+| Documentation reviewer | `engineering.md`, `delegation.md`, and supplied security criteria |
 | Primary agent assigning subagents | `delegation.md` and the applicable explicitly authorized workflow |
 | Findings, handoffs, or completion reports | Relevant section of `reporting.md` |
 

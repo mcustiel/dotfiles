@@ -14,6 +14,8 @@ Turn the user's natural-language intent into a spec that independent test and pr
 3. Clarify goals, audience, in/out of scope, observable results, compatibility, and material tradeoffs. Ask focused questions only about unresolved decisions. Do not silently turn assumptions into requirements.
 4. Classify each task or slice as behavioral, technical, or mixed. Classification follows its outcomes: technical implementation that changes public behavior still needs behavioral criteria.
 
+When a feature uses shipped forms or other configured inputs, record the relevant input sources and supported variants before choosing acceptance examples. Include additional variants when the intended public contract calls for them. For each reused downstream feature, trace one representative case from the supported entry point through what it writes or emits to what the downstream feature reads. Record the relevant identifiers, data source, and compatibility assumptions. Turn a confirmed mismatch into an explicit scope decision before approval, and mark unresolved behavior as unverified.
+
 ## Specify outcomes
 
 Use [the spec outline](references/spec-outline.md), adapting its length to the task. Omit irrelevant sections or mark them not applicable with a brief reason; do not create boilerplate requirements.
